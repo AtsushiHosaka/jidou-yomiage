@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>じどう読み上げ</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="読み上げワークスペース">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Web Speech API</p>
+            <h1>じどう読み上げ</h1>
+          </div>
+          <div class="status-pill" id="supportStatus">確認中</div>
+        </header>
+
+        <div class="editor-grid">
+          <section class="text-panel" aria-label="入力テキスト">
+            <div class="panel-heading">
+              <label for="textInput">読み上げるテキスト</label>
+              <span id="textStats">0文字</span>
+            </div>
+            <textarea
+              id="textInput"
+              spellcheck="false"
+              placeholder="ここに読み上げたい文章を入力してください。"
+            ></textarea>
+          </section>
+
+          <aside class="controls-panel" aria-label="読み上げ設定">
+            <div class="control-block">
+              <label for="voiceSelect">声</label>
+              <select id="voiceSelect"></select>
+            </div>
+
+            <div class="control-block">
+              <div class="range-label">
+                <label for="rateRange">速度</label>
+                <output id="rateValue" for="rateRange">1.0</output>
+              </div>
+              <input id="rateRange" type="range" min="0.5" max="2" step="0.1" value="1">
+            </div>
+
+            <div class="control-block">
+              <div class="range-label">
+                <label for="pitchRange">高さ</label>
+                <output id="pitchValue" for="pitchRange">1.0</output>
+              </div>
+              <input id="pitchRange" type="range" min="0.5" max="1.8" step="0.1" value="1">
+            </div>
+
+            <div class="control-block">
+              <div class="range-label">
+                <label for="volumeRange">音量</label>
+                <output id="volumeValue" for="volumeRange">1.0</output>
+              </div>
+              <input id="volumeRange" type="range" min="0" max="1" step="0.1" value="1">
+            </div>
+
+            <div class="button-row">
+              <button class="primary-action" id="speakButton" type="button">
+                <span aria-hidden="true">▶</span>
+                <span>再生</span>
+              </button>
+              <button id="pauseButton" type="button" disabled>
+                <span aria-hidden="true">Ⅱ</span>
+                <span>一時停止</span>
+              </button>
+              <button id="stopButton" type="button" disabled>
+                <span aria-hidden="true">■</span>
+                <span>停止</span>
+              </button>
+            </div>
+
+            <div class="utility-row">
+              <button id="sampleButton" type="button">サンプル</button>
+              <button id="clearButton" type="button">クリア</button>
+            </div>
+
+            <section class="readout" aria-live="polite" aria-label="読み上げ状態">
+              <p class="readout-label">状態</p>
+              <p id="readStatus">待機中</p>
+              <progress id="progressBar" max="1" value="0"></progress>
+              <p class="current-text" id="currentText"></p>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
